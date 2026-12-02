@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030507">
+  <meta name="description" content="A campus hub where students can find events, join organizations, and register in one place.">
+  <title>CampusConnect | Ramson</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../projects.js" defer></script>
+  <script src="case-study.js" defer></script>
+  <script src="../portfolio.js" defer></script>
+</head>
+<body id="top" data-home="../index.html">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="frame nav" aria-label="Main navigation">
+      <a class="wordmark" href="../index.html" aria-label="Ramson home">Ramson<span>.</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#about">About</a>
+        <a data-resume-link hidden>Résumé</a>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="site-search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          <span>Search</span><kbd data-search-shortcut>Ctrl K</kbd>
+        </button>
+        <a class="nav-contact" href="../index.html#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="frame case-page" id="main" data-case-study="campusconnect" tabindex="-1">
+    <a class="case-back" href="../index.html#projects">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+      All projects
+    </a>
+    <header class="case-header">
+      <h1>CampusConnect</h1>
+      <p class="case-summary">A campus hub where students can find events, join organizations, and register in one place.</p>
+      <dl class="case-meta">
+        <div data-case-role hidden>
+          <dt>Role</dt>
+          <dd></dd>
+        </div>
+        <div data-case-technologies hidden>
+          <dt>Built with</dt>
+          <dd></dd>
+        </div>
+      </dl>
+      <div class="case-links" hidden></div>
+    </header>
+
+    <figure class="case-image" hidden></figure>
+    <div class="case-body"></div>
+    <a class="case-next" hidden>
+      <span>Next project</span>
+      <strong class="case-next-title"></strong>
+    </a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame case-footer">
+      <a class="wordmark" href="../index.html" aria-label="Ramson home">Ramson<span>.</span></a>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <dialog id="site-search" class="search-dialog" aria-labelledby="search-title">
+    <div class="search-panel">
+      <div class="search-heading">
+        <h2 id="search-title">Quick search</h2>
+        <button type="button" data-search-close aria-label="Close search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <label for="search-input">Search pages and projects</label>
+      <input id="search-input" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="true" placeholder="Try CampusConnect">
+      <div id="search-results" role="listbox" aria-label="Search results"></div>
+      <p data-search-status role="status"></p>
+    </div>
+  </dialog>
+</body>
+</html>

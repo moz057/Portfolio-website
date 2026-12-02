@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030507">
+  <meta name="description" content="Ramson’s software development portfolio, featuring CampusConnect, Noteloop, and Laundry POS.">
+  <title>Ramson | Software Developer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="projects.js" defer></script>
+  <script src="portfolio.js" defer></script>
+</head>
+<body id="top" data-home="index.html">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="frame nav" aria-label="Main navigation">
+      <a class="wordmark" href="index.html" aria-label="Ramson home">Ramson<span>.</span></a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a data-resume-link hidden>Résumé</a>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="site-search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          <span>Search</span><kbd data-search-shortcut>Ctrl K</kbd>
+        </button>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="frame" id="main" tabindex="-1">
+    <section class="intro" aria-labelledby="intro-title" data-reveal>
+      <div class="intro-copy">
+        <h1 id="intro-title">
+          <span class="intro-line"><span>I build software</span></span>
+          <span class="intro-line"><span>for <em>everyday</em></span></span>
+          <span class="intro-line"><span><em>work.</em></span></span>
+        </h1>
+        <div class="intro-support">
+          <p>I’m Ramson, a software developer. I build tools for campus life, studying, and the day-to-day work of a small shop.</p>
+          <div class="intro-actions">
+            <a class="button" href="#projects">View projects <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13m-5-5 5 5 5-5"/></svg></a>
+            <a class="text-link" data-resume-link hidden>Résumé <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero-scroll" href="#projects" aria-label="Scroll to Selected Work">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13m-5-5 5 5 5-5"/></svg>
+      </a>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="projects-title">Selected work<span>.</span></h2>
+      </div>
+      <div class="project-list" id="project-list"></div>
+      <noscript>
+        <ul>
+          <li><a href="projects/campusconnect.html">CampusConnect</a></li>
+          <li><a href="projects/noteloop.html">Noteloop</a></li>
+          <li><a href="projects/laundry-pos.html">Laundry POS</a></li>
+        </ul>
+      </noscript>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title" data-reveal>
+      <h2 id="about-title">About me<span>.</span></h2>
+      <div class="about-copy">
+        <p>I enjoy building software around real routines: finding an event, studying for a quiz, or closing out a day’s transactions.</p>
+        <p>I’m drawn to the steps that are easy to overlook, like moving someone off a waitlist when a spot opens up or making sure a shop can recover its records after a restart.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact" aria-labelledby="contact-title">
+    <div class="frame footer-content" data-reveal>
+      <div>
+        <h2 id="contact-title">Contact<span>.</span></h2>
+        <div class="contact-links">
+          <a class="text-link" data-profile-link="email" hidden><span data-profile-value></span></a>
+          <a class="text-link" data-profile-link="phone" hidden><span data-profile-value></span></a>
+          <a class="text-link" data-profile-link="github" hidden>
+            <svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.06c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 .1.01 2.07 3.38 1.46.1-.73.39-1.23.71-1.51-2.49-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-3 0 0 .95-.31 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.47 3.1-1.16 3.1-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.03 0 4.33-2.63 5.27-5.13 5.55.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+            GitHub
+          </a>
+          <a class="text-link" data-profile-link="linkedin" hidden>LinkedIn</a>
+          <p class="contact-note">Contact details aren’t listed yet.</p>
+        </div>
+      </div>
+      <a class="text-link back-to-top" href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m-5 5 5-5 5 5"/></svg></a>
+    </div>
+  </footer>
+
+  <template id="project-template">
+    <article class="project">
+      <a class="project-link">
+        <div class="project-preview" hidden>
+          <div class="project-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+          <figure class="project-media"></figure>
+        </div>
+        <div class="project-copy">
+          <div class="project-heading">
+            <h3></h3>
+            <time class="project-year" hidden></time>
+          </div>
+          <p class="project-summary"></p>
+          <p class="project-meta" hidden></p>
+          <ul class="project-stack" aria-label="Technologies"></ul>
+        </div>
+      </a>
+    </article>
+  </template>
+
+  <dialog id="site-search" class="search-dialog" aria-labelledby="search-title">
+    <div class="search-panel">
+      <div class="search-heading">
+        <h2 id="search-title">Quick search</h2>
+        <button type="button" data-search-close aria-label="Close search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <label for="search-input">Search pages and projects</label>
+      <input id="search-input" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="true" placeholder="Try CampusConnect">
+      <div id="search-results" role="listbox" aria-label="Search results"></div>
+      <p data-search-status role="status"></p>
+    </div>
+  </dialog>
+</body>
+</html>
