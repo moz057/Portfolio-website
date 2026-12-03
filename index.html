@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#030507">
   <meta name="description" content="Ramson’s software development portfolio, featuring Last Shot, Noteloop, and CampusConnect.">
   <title>Ramson | Software Developer</title>
-  <link rel="stylesheet" href="styles.css?v=home-work">
+  <link rel="stylesheet" href="styles.css?v=laptop-intro">
   <script type="module" src="assets/model-viewer.min.js"></script>
   <script src="projects.js?v=last-shot" defer></script>
-  <script src="portfolio.js?v=about-page" defer></script>
+  <script src="portfolio.js?v=laptop-intro" defer></script>
 </head>
 <body id="top" data-home="index.html">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -54,9 +54,11 @@
 
       <model-viewer
         class="hero-model"
+        data-entrance="waiting"
         src="assets/hero-laptop.glb?v=screen-light"
         alt="An open graphite laptop with Ramson written in warm amber on the screen"
         poster="assets/hero-laptop-poster.webp?v=screen-light"
+        loading="eager"
         camera-controls
         camera-orbit="16deg 64deg auto"
         min-camera-orbit="auto 32deg auto"

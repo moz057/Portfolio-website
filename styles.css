@@ -222,6 +222,7 @@ h2 { font-size: clamp(1.85rem, 3.3vw, 3rem); }
 .intro-description { max-width: 42ch; margin-top: .65rem; color: var(--muted); text-wrap: pretty; }
 .intro-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem clamp(.75rem, 2vw, 1.2rem); margin-top: 1.4rem; }
 .hero-model {
+  --hero-model-start-scale: .12;
   display: block;
   width: 100%;
   height: clamp(14rem, 36vw, 28rem);
@@ -229,6 +230,10 @@ h2 { font-size: clamp(1.85rem, 3.3vw, 3rem); }
 }
 .hero-model:active { cursor: grabbing; }
 .hero-model:not(:defined) { background: center / contain no-repeat url("assets/hero-laptop-poster.webp?v=screen-light"); }
+.hero-model:not([data-entrance="waiting"]) { --progress-bar-height: 0px; }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .hero-model[data-entrance="waiting"] { animation: hero-poster-in var(--reveal) var(--ease-out) 2s both; }
+}
 .hero-scroll {
   position: absolute;
   inset-block-end: .8rem;
@@ -631,6 +636,7 @@ h2 { font-size: clamp(1.85rem, 3.3vw, 3rem); }
 @keyframes headline-in { from { transform: translateY(106%); opacity: .2; } to { transform: translateY(0); opacity: 1; } }
 @keyframes reveal-in { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @keyframes scroll-cue { 0%, 55%, 100% { transform: translateY(0); } 28% { transform: translateY(4px); } }
+@keyframes hero-poster-in { from { scale: var(--hero-model-start-scale); } to { scale: 1; } }
 @keyframes internship-glow {
   0%, 100% { opacity: .16; transform: scale(.88); }
   50% { opacity: .42; transform: scale(1.08); }

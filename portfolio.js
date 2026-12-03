@@ -417,6 +417,7 @@
 
     const startingOrbit = model.getAttribute("camera-orbit");
     const heldPointers = new Set();
+    let entranceFrame = 0;
     let resetTimer = 0;
     let resetFrame = 0;
     let interaction = 0;
@@ -429,10 +430,46 @@
     }
 
     function syncRotation() {
-      setRotation(!reducedMotion.matches && !heldPointers.size && !resetTimer && !returning);
+      setRotation(!reducedMotion.matches && !model.hasAttribute("data-entrance") && !heldPointers.size && !resetTimer && !returning);
+    }
+
+    function finishEntrance() {
+      cancelAnimationFrame(entranceFrame);
+      entranceFrame = 0;
+      model.removeAttribute("data-entrance");
+      model.style.removeProperty("scale");
+    }
+
+    function startEntrance() {
+      if (model.dataset.entrance !== "waiting" || !model.loaded || !model.modelIsVisible || reducedMotion.matches) return;
+
+      const style = getComputedStyle(model);
+      const startingScale = Number.parseFloat(style.scale) || Number.parseFloat(style.getPropertyValue("--hero-model-start-scale"));
+      const duration = 950;
+      let startedAt;
+      model.style.scale = startingScale;
+      model.dataset.entrance = "spinning";
+
+      function spin(now) {
+        startedAt ??= now;
+        const progress = Math.min((now - startedAt) / duration, 1);
+        if (progress === 1) {
+          model.resetTurntableRotation();
+          finishEntrance();
+          syncRotation();
+          return;
+        }
+
+        const remaining = 1 - progress;
+        model.style.scale = 1 - (1 - startingScale) * remaining ** 3;
+        model.resetTurntableRotation(-2 * Math.PI * (1 - remaining ** 2.5));
+        entranceFrame = requestAnimationFrame(spin);
+      }
+      entranceFrame = requestAnimationFrame(spin);
     }
 
     function pauseRotation() {
+      finishEntrance();
       interaction++;
       clearTimeout(resetTimer);
       cancelAnimationFrame(resetFrame);
@@ -481,7 +518,10 @@
     }
 
     model.addEventListener("pointerdown", (event) => {
-      if (!model.loaded) return;
+      if (!model.loaded) {
+        finishEntrance();
+        return;
+      }
       heldPointers.add(event.pointerId);
       pauseRotation();
     });
@@ -495,12 +535,28 @@
       pauseRotation();
       scheduleReset();
     });
-    model.addEventListener("load", syncRotation);
+    function modelReady() {
+      startEntrance();
+      syncRotation();
+    }
+
+    function updateMotionPreference() {
+      if (reducedMotion.matches) {
+        if (entranceFrame) model.resetTurntableRotation();
+        finishEntrance();
+      }
+      syncRotation();
+    }
+
+    model.addEventListener("load", modelReady);
+    model.addEventListener("model-visibility", startEntrance);
+    model.addEventListener("error", finishEntrance);
     customElements.whenDefined("model-viewer").then(async () => {
       await model.updateComplete;
-      syncRotation();
+      modelReady();
     });
-    reducedMotion.addEventListener("change", syncRotation);
+    reducedMotion.addEventListener("change", updateMotionPreference);
+    updateMotionPreference();
   }
 
   setupHeroModel();
