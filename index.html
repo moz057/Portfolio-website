@@ -4,20 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#030507">
-  <meta name="description" content="Ramson’s software development portfolio, featuring CampusConnect, Noteloop, and Laundry POS.">
+  <meta name="description" content="Ramson’s software development portfolio, featuring Last Shot, Noteloop, and CampusConnect.">
   <title>Ramson | Software Developer</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="projects.js" defer></script>
-  <script src="portfolio.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=about-page">
+  <script type="module" src="assets/model-viewer.min.js"></script>
+  <script src="projects.js?v=last-shot" defer></script>
+  <script src="portfolio.js?v=about-page" defer></script>
 </head>
 <body id="top" data-home="index.html">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="frame nav" aria-label="Main navigation">
-      <a class="wordmark" href="index.html" aria-label="Ramson home">Ramson<span>.</span></a>
+      <a class="wordmark" href="index.html" aria-label="Ramson home" aria-current="page">Ramson<span>.</span></a>
       <div class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
+        <a href="projects/index.html">Projects</a>
+        <a href="about.html">About</a>
         <a data-resume-link hidden>Résumé</a>
       </div>
       <div class="nav-actions">
@@ -25,7 +26,7 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
           <span>Search</span><kbd data-search-shortcut>Ctrl K</kbd>
         </button>
-        <a class="nav-contact" href="#contact">Contact</a>
+        <a class="nav-contact" href="contact.html">Contact</a>
       </div>
     </nav>
   </header>
@@ -34,18 +35,36 @@
     <section class="intro" aria-labelledby="intro-title" data-reveal>
       <div class="intro-copy">
         <h1 id="intro-title">
-          <span class="intro-line"><span>I build software</span></span>
-          <span class="intro-line"><span>for <em>everyday</em></span></span>
-          <span class="intro-line"><span><em>work.</em></span></span>
+          <span class="headline-line"><span>I build software</span></span>
+          <span class="headline-line"><span>for <em>everyday</em></span></span>
+          <span class="headline-line"><span><em>work.</em></span></span>
         </h1>
         <div class="intro-support">
-          <p>I’m Ramson, a software developer. I build tools for campus life, studying, and the day-to-day work of a small shop.</p>
+          <p>I’m Ramson, a software developer. I build campus tools, study apps, and multiplayer games.</p>
           <div class="intro-actions">
             <a class="button" href="#projects">View projects <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13m-5-5 5 5 5-5"/></svg></a>
             <a class="text-link" data-resume-link hidden>Résumé <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
           </div>
         </div>
       </div>
+
+      <model-viewer
+        class="hero-model"
+        src="assets/hero-laptop.glb?v=screen-light"
+        alt="An open graphite laptop with Ramson written in warm amber on the screen"
+        poster="assets/hero-laptop-poster.webp?v=screen-light"
+        camera-controls
+        camera-orbit="16deg 64deg auto"
+        min-camera-orbit="auto 32deg auto"
+        max-camera-orbit="auto 85deg auto"
+        rotation-per-second="-10deg"
+        auto-rotate-delay="0"
+        field-of-view="33deg"
+        touch-action="pan-y"
+        disable-pan
+        disable-zoom
+        interaction-prompt="none">
+      </model-viewer>
 
       <a class="hero-scroll" href="#projects" aria-label="Scroll to Selected Work">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13m-5-5 5 5 5-5"/></svg>
@@ -59,9 +78,9 @@
       <div class="project-list" id="project-list"></div>
       <noscript>
         <ul>
-          <li><a href="projects/campusconnect.html">CampusConnect</a></li>
+          <li><a href="projects/last-shot.html">Last Shot</a></li>
           <li><a href="projects/noteloop.html">Noteloop</a></li>
-          <li><a href="projects/laundry-pos.html">Laundry POS</a></li>
+          <li><a href="projects/campusconnect.html">CampusConnect</a></li>
         </ul>
       </noscript>
     </section>
@@ -69,34 +88,18 @@
     <section class="about" id="about" aria-labelledby="about-title" data-reveal>
       <h2 id="about-title">About me<span>.</span></h2>
       <div class="about-copy">
-        <p>I enjoy building software around real routines: finding an event, studying for a quiz, or closing out a day’s transactions.</p>
-        <p>I’m drawn to the steps that are easy to overlook, like moving someone off a waitlist when a spot opens up or making sure a shop can recover its records after a restart.</p>
+        <p>I enjoy building software that helps people find campus events, turn their notes into practice quizzes, or sit down with friends for a game.</p>
+        <p>I’m drawn to the details that keep things working when people use them together, like filling a canceled event spot from a waitlist or keeping every player in sync through a game round.</p>
+        <a class="text-link about-more" href="about.html">More about me <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" id="contact" aria-labelledby="contact-title">
-    <div class="frame footer-content" data-reveal>
-      <div>
-        <h2 id="contact-title">Contact<span>.</span></h2>
-        <div class="contact-links">
-          <a class="text-link" data-profile-link="email" hidden><span data-profile-value></span></a>
-          <a class="text-link" data-profile-link="phone" hidden><span data-profile-value></span></a>
-          <a class="text-link" data-profile-link="github" hidden>
-            <svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.06c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 .1.01 2.07 3.38 1.46.1-.73.39-1.23.71-1.51-2.49-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-3 0 0 .95-.31 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.47 3.1-1.16 3.1-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.03 0 4.33-2.63 5.27-5.13 5.55.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
-            GitHub
-          </a>
-          <a class="text-link" data-profile-link="linkedin" hidden>LinkedIn</a>
-          <p class="contact-note">Contact details aren’t listed yet.</p>
-        </div>
-      </div>
-      <a class="text-link back-to-top" href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m-5 5 5-5 5 5"/></svg></a>
-    </div>
-  </footer>
+  <footer class="site-footer" id="contact" data-site-footer hidden></footer>
 
   <template id="project-template">
     <article class="project">
-      <a class="project-link">
+      <a class="project-link" data-project-case-link>
         <div class="project-preview" hidden>
           <div class="project-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
           <figure class="project-media"></figure>

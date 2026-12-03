@@ -8,42 +8,40 @@ const portfolioProfile = {
   linkedin: null,
 };
 
-// Featured projects appear in this order. Image paths are relative to index.html.
+// Projects appear in this order on the home and projects pages. Paths are relative to the home page.
 const projects = [
   {
-    slug: "campusconnect",
-    href: "projects/campusconnect.html",
-    title: "CampusConnect",
-    description: "A campus hub where students can find events, join organizations, and register in one place.",
-    role: "Registration and attendance",
-    technologies: ["React", "TypeScript", "Supabase"],
+    slug: "last-shot",
+    href: "projects/last-shot.html",
+    title: "Last Shot",
+    description: "A Western pixel-art party game where unusual answers give you an edge.",
+    overview: "Each round starts with a prompt. Players earn more power for answers others don’t choose, then spend it on their next move. Private rooms let two to six friends play together, and bots can fill open seats.",
+    technologies: ["JavaScript", "Node.js", "Socket.IO", "Canvas"],
     image: {
-      src: "assets/campusconnect.jpg",
-      alt: "CampusConnect event discovery with search, event categories, and the campus calendar.",
-      width: 960,
-      height: 600,
-      surface: "campus",
+      src: "assets/last-shot.jpg",
+      alt: "Last Shot main menu with a pixel-art Western town, a Play button, and six selectable cowboys.",
+      width: 1280,
+      height: 800,
     },
     links: [
-      { label: "Live demo", url: "https://campus-connect-lyart-gamma.vercel.app/" },
-      { label: "Source code", url: "https://github.com/moz057/campus-connect" },
+      { label: "Source code", url: "https://github.com/moz057/LAST-SHOT" },
     ],
     sections: [
       {
-        title: "The problem",
-        text: "Students needed one place to discover campus events and organizations. Organizers needed a way to handle limited seats, waitlists, and attendance from the same system.",
+        title: "The idea",
+        text: "A good party game rewards players for thinking differently. In Last Shot, the scoring depends on both the rarity of an answer and how many other players pick it. The power earned from an answer carries into the next phase of the round.",
       },
       {
-        title: "My contribution",
-        text: "I worked on registration and attendance, covering event signup, cancellation, waitlist promotion, QR tickets, and check-in.",
+        title: "Multiplayer",
+        text: "Players join a shared room with a code. The server runs the timers, keeps answers and decisions private until the reveal, and sends the same game state to everyone in the room.",
       },
       {
         title: "Technical decisions",
-        text: "Registration and cancellation run through database functions that lock the event row while allocating seats. When a spot opens before the deadline, the system promotes the earliest eligible waitlist entry and issues a new ticket. Organizer access is scoped to the events they manage.",
+        text: "Room management, scoring, and round resolution live in separate JavaScript classes. Node.js runs the game rules, Socket.IO delivers live updates, and the browser draws the pixel-art scenes on Canvas.",
       },
       {
-        title: "The outcome",
-        text: "The live demo brings event discovery, organization membership requests, registration, and attendance into one workflow. Students can manage their registrations from their account, and organizers can check attendees in by ticket or manually.",
+        title: "What you can try",
+        text: "Start a room with friends or fill open seats with practice bots. The source repository includes local setup instructions and tests for scoring, game rules, and multiplayer behavior.",
       },
     ],
   },
@@ -52,6 +50,7 @@ const projects = [
     href: "projects/noteloop.html",
     title: "Noteloop",
     description: "A study tool that turns STEM notes into five practice questions with explanations after each quiz.",
+    overview: "The app grades your responses and explains the answers so you can see what to revisit. A built-in Newton’s laws quiz lets you try the full flow without an API key.",
     role: null,
     technologies: ["JavaScript", "Node.js", "Gemini"],
     image: {
@@ -82,36 +81,40 @@ const projects = [
     ],
   },
   {
-    slug: "laundry-pos",
-    href: "projects/laundry-pos.html",
-    title: "Laundry POS",
-    description: "A point-of-sale tool for laundry transactions, Excel reports, and backup recovery.",
-    role: "Reporting and backup workflows",
-    technologies: ["JavaScript", "IndexedDB", "SQLite"],
+    slug: "campusconnect",
+    href: "projects/campusconnect.html",
+    title: "CampusConnect",
+    description: "A campus hub where students can find events, join organizations, and register in one place.",
+    overview: "I worked on signup, cancellations, and a waitlist that gives the next eligible student a ticket when a spot opens. Organizers can check attendees in by scanning a QR code or looking up their registration.",
+    role: "Registration and attendance",
+    technologies: ["React", "TypeScript", "Supabase"],
     image: {
-      src: "assets/laundry-pos.jpg",
-      alt: "Laundry POS Reports screen with date filters, an Excel export button, and sales and payment totals.",
-      width: 1120,
-      height: 700,
-      surface: "laundry",
+      src: "assets/campusconnect.jpg",
+      alt: "CampusConnect event discovery with search, event categories, and the campus calendar.",
+      width: 960,
+      height: 600,
+      surface: "campus",
     },
-    links: [],
+    links: [
+      { label: "Live demo", url: "https://campus-connect-lyart-gamma.vercel.app/" },
+      { label: "Source code", url: "https://github.com/moz057/campus-connect" },
+    ],
     sections: [
       {
         title: "The problem",
-        text: "A laundry counter needs a usable record of orders and payments. Staff also need to export sales totals and recover records if a browser or backup destination becomes unavailable.",
+        text: "Students needed one place to discover campus events and organizations. Organizers needed a way to handle limited seats, waitlists, and attendance from the same system.",
       },
       {
         title: "My contribution",
-        text: "I worked on the Excel export and added backup workflows for local folders and an optional backup API, including retry handling and a preview before restore.",
+        text: "I worked on registration and attendance, covering event signup, cancellation, waitlist promotion, QR tickets, and check-in.",
       },
       {
         title: "Technical decisions",
-        text: "Transactions live in browser storage. An IndexedDB queue tracks pending backup jobs separately, and the optional SQLite service stores snapshots. Restore saves a recovery copy before replacing the current browser records.",
+        text: "Registration and cancellation run through database functions that lock the event row while allocating seats. When a spot opens before the deadline, the system promotes the earliest eligible waitlist entry and issues a new ticket. Organizer access is scoped to the events they manage.",
       },
       {
         title: "The outcome",
-        text: "Staff can export sales reports, back up records, and preview a saved snapshot before restoring it on the current register.",
+        text: "The live demo brings event discovery, organization membership requests, registration, and attendance into one workflow. Students can manage their registrations from their account, and organizers can check attendees in by ticket or manually.",
       },
     ],
   },

@@ -3,6 +3,12 @@
   const profile = typeof portfolioProfile === "undefined" ? {} : portfolioProfile;
   const projectEntries = typeof projects === "undefined" ? [] : projects;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const profileIcons = {
+    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+    github: '<path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.06c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 .1.01 2.07 3.38 1.46.1-.73.39-1.23.71-1.51-2.49-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-3 0 0 .95-.31 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.47 3.1-1.16 3.1-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.03 0 4.33-2.63 5.27-5.13 5.55.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/>',
+    linkedin: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5v6.5m0-10v.1m4.5 9.9v-6.5m0 3a2.25 2.25 0 0 1 4.5 0V17"/>',
+    phone: '<path d="M8 3H5a2 2 0 0 0-2 2c0 8.84 7.16 16 16 16a2 2 0 0 0 2-2v-3l-5-2-1.5 2a13 13 0 0 1-6.5-6.5L10 8 8 3Z"/>',
+  };
 
   function profileHref(key) {
     const value = profile[key]?.trim();
@@ -17,6 +23,41 @@
     return new URL(project.href, home).href;
   }
 
+  function populateSiteFooter() {
+    const footer = document.querySelector("[data-site-footer]");
+    if (!footer) return;
+
+    footer.innerHTML = `
+      <div class="frame">
+        <div class="footer-top">
+          <div class="footer-identity">
+            <a class="wordmark" data-footer-target="" aria-label="Ramson home">Ramson<span>.</span></a>
+            <p>Software developer</p>
+          </div>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a class="text-link" data-footer-target="projects/index.html">Projects</a>
+            <a class="text-link" data-footer-target="about.html">About</a>
+            <a class="text-link" data-footer-target="contact.html">Contact</a>
+          </nav>
+          <div class="footer-links footer-socials">
+            <a class="text-link" data-profile-link="github" hidden><span data-profile-icon aria-hidden="true"></span>GitHub</a>
+            <a class="text-link" data-profile-link="linkedin" hidden><span data-profile-icon aria-hidden="true"></span>LinkedIn</a>
+            <a class="text-link" data-profile-link="email" hidden><span data-profile-icon aria-hidden="true"></span>Email</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© ${new Date().getFullYear()} Ramson</p>
+          <p>Built with HTML, CSS, and JavaScript.</p>
+        </div>
+      </div>
+    `;
+
+    for (const link of footer.querySelectorAll("[data-footer-target]")) {
+      link.href = new URL(link.dataset.footerTarget, home);
+    }
+    footer.hidden = false;
+  }
+
   function populateProfileLinks() {
     for (const link of document.querySelectorAll("[data-profile-link], [data-resume-link]")) {
       const key = link.dataset.profileLink || "resume";
@@ -25,26 +66,49 @@
 
       link.href = new URL(href, home).href;
       const label = link.querySelector("[data-profile-value]");
-      if (label) label.textContent = profile[key].replace(/^mailto:/, "");
+      if (label) label.textContent = profile[key].replace(/^(mailto:|https?:\/\/)/, "");
+      const icon = link.querySelector("[data-profile-icon]");
+      if (icon && profileIcons[key]) {
+        icon.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${profileIcons[key]}</svg>`;
+      }
       link.hidden = false;
-    }
-
-    const contactNote = document.querySelector(".contact-note");
-    if (contactNote && ["email", "phone", "github", "linkedin"].some(profileHref)) {
-      contactNote.hidden = true;
     }
   }
 
-  function populateProjectCards() {
+  function setupContactForm() {
+    const form = document.querySelector("#contact-form");
+    const recipient = profileHref("email");
+    if (!form || !recipient) return;
+
+    const feedback = form.querySelector("[data-contact-feedback]");
+    const draft = form.querySelector("[data-contact-draft]");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const fields = new FormData(form);
+      const name = fields.get("name").trim();
+      const email = fields.get("email").trim();
+      const message = fields.get("message").trim();
+      const subject = encodeURIComponent("Portfolio message from " + name);
+      const body = encodeURIComponent(message + "\r\n\r\n" + name + "\r\n" + email);
+
+      draft.href = recipient + "?subject=" + subject + "&body=" + body;
+      feedback.hidden = false;
+      draft.click();
+    });
+    form.hidden = false;
+  }
+
+  function populateProjects() {
     const list = document.querySelector("#project-list");
     const template = document.querySelector("#project-template");
     if (!list || !template) return;
 
     for (const [index, project] of projectEntries.entries()) {
       const card = template.content.cloneNode(true);
-      const article = card.querySelector(".project");
-      const link = card.querySelector(".project-link");
-      const title = card.querySelector("h3");
+      const article = card.querySelector("article");
+      const link = card.querySelector("[data-project-case-link]");
+      const title = card.querySelector("h2, h3");
       const summary = card.querySelector(".project-summary");
       const meta = card.querySelector(".project-meta");
       const year = card.querySelector(".project-year");
@@ -54,9 +118,28 @@
       title.textContent = project.title;
       summary.textContent = project.description;
       link.href = projectHref(project);
-      link.setAttribute("aria-labelledby", title.id);
       article.dataset.reveal = "";
-      article.dataset.revealOrder = index;
+
+      const overview = card.querySelector(".project-overview");
+      if (overview) {
+        article.setAttribute("aria-labelledby", title.id);
+        link.setAttribute("aria-label", "Case study for " + project.title);
+        overview.textContent = project.overview || "";
+        overview.hidden = !project.overview;
+
+        const links = link.parentElement;
+        for (const { label, url } of project.links ?? []) {
+          const external = document.createElement("a");
+          external.className = "text-link";
+          external.href = new URL(url, home);
+          external.textContent = label;
+          external.setAttribute("aria-label", label + " for " + project.title);
+          links.append(external);
+        }
+      } else {
+        link.setAttribute("aria-labelledby", title.id);
+        article.dataset.revealOrder = index;
+      }
 
       meta.textContent = project.role || "";
       meta.hidden = !project.role;
@@ -137,9 +220,9 @@
   function getSearchEntries() {
     const pages = [
       { title: "Home", target: "", keywords: profile.name || "Ramson" },
-      { title: "Projects", target: "#projects", keywords: "work portfolio case studies" },
-      { title: "About", target: "#about", keywords: "bio developer interests" },
-      { title: "Contact", target: "#contact", keywords: "get in touch email links" },
+      { title: "Projects", target: "projects/index.html", keywords: "work portfolio case studies" },
+      { title: "About", target: "about.html", keywords: "bio developer Bohol student computer science web development" },
+      { title: "Contact", target: "contact.html", keywords: "get in touch email links" },
     ];
 
     const resume = profileHref("resume");
@@ -328,9 +411,104 @@
     if ("ResizeObserver" in window) new ResizeObserver(syncHeight).observe(header);
   }
 
+  function setupHeroModel() {
+    const model = document.querySelector(".hero-model");
+    if (!model) return;
+
+    const startingOrbit = model.getAttribute("camera-orbit");
+    const heldPointers = new Set();
+    let resetTimer = 0;
+    let resetFrame = 0;
+    let interaction = 0;
+    let returning = false;
+
+    function setRotation(enabled) {
+      if (!model.matches(":defined")) return;
+      model.autoRotate = enabled;
+      model.toggleAttribute("auto-rotate", enabled);
+    }
+
+    function syncRotation() {
+      setRotation(!reducedMotion.matches && !heldPointers.size && !resetTimer && !returning);
+    }
+
+    function pauseRotation() {
+      interaction++;
+      clearTimeout(resetTimer);
+      cancelAnimationFrame(resetFrame);
+      resetTimer = 0;
+      returning = false;
+      setRotation(false);
+    }
+
+    function scheduleReset() {
+      if (heldPointers.size || !model.loaded) return;
+
+      const request = interaction;
+      resetTimer = setTimeout(async () => {
+        resetTimer = 0;
+        returning = true;
+        model.cameraOrbit = model.getCameraOrbit().toString();
+        await model.updateComplete;
+        if (request !== interaction) return;
+        model.cameraOrbit = startingOrbit;
+        if (reducedMotion.matches) {
+          await model.updateComplete;
+          if (request !== interaction) return;
+          model.jumpCameraToGoal();
+          model.resetTurntableRotation();
+          returning = false;
+          syncRotation();
+          return;
+        }
+
+        const yaw = model.turntableRotation;
+        const offset = Math.atan2(Math.sin(yaw), Math.cos(yaw));
+        const start = performance.now();
+        function turnHome(now) {
+          const progress = Math.min((now - start) / 500, 1);
+          model.resetTurntableRotation(yaw - offset * (1 - (1 - progress) ** 3));
+          if (progress < 1) {
+            resetFrame = requestAnimationFrame(turnHome);
+          } else {
+            model.resetTurntableRotation();
+            returning = false;
+            syncRotation();
+          }
+        }
+        resetFrame = requestAnimationFrame(turnHome);
+      }, 2000);
+    }
+
+    model.addEventListener("pointerdown", (event) => {
+      if (!model.loaded) return;
+      heldPointers.add(event.pointerId);
+      pauseRotation();
+    });
+    function releasePointer(event) {
+      if (heldPointers.delete(event.pointerId)) scheduleReset();
+    }
+    window.addEventListener("pointerup", releasePointer);
+    window.addEventListener("pointercancel", releasePointer);
+    model.addEventListener("keydown", (event) => {
+      if (!model.loaded || !event.key.startsWith("Arrow")) return;
+      pauseRotation();
+      scheduleReset();
+    });
+    model.addEventListener("load", syncRotation);
+    customElements.whenDefined("model-viewer").then(async () => {
+      await model.updateComplete;
+      syncRotation();
+    });
+    reducedMotion.addEventListener("change", syncRotation);
+  }
+
+  setupHeroModel();
   setupStickyHeader();
+  populateSiteFooter();
   populateProfileLinks();
-  populateProjectCards();
+  setupContactForm();
+  populateProjects();
   setupScrollReveals();
   setupSearch();
 })();

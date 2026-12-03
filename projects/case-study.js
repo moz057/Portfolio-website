@@ -17,7 +17,7 @@
     anchor.append(arrow);
   }
 
-  study.querySelector("h1").textContent = project.title;
+  study.querySelector("[data-case-title]").textContent = project.title;
   study.querySelector(".case-summary").textContent = project.description;
 
   const role = study.querySelector("[data-case-role]");
