@@ -184,19 +184,43 @@ h2 { font-size: clamp(1.85rem, 3.3vw, 3rem); }
   padding-inline-start: clamp(0rem, calc(5vw - 1.5rem), 3rem);
   text-align: start;
 }
+.intro-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem 1.15rem;
+  margin-bottom: clamp(.9rem, 2vw, 1.45rem);
+  color: var(--muted);
+  font: 400 .78rem/1.5 var(--mono);
+}
+.internship-status { display: inline-flex; align-items: center; gap: .55rem; }
+.internship-dot {
+  position: relative;
+  flex: none;
+  width: .45rem;
+  height: .45rem;
+}
+.internship-dot::before, .internship-dot::after {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+.internship-dot::before { inset: -50%; opacity: .23; filter: blur(.04rem); }
+.internship-dot::after { inset: 0; }
 .intro h1 {
-  font-size: clamp(2.4rem, 4.8vw, 4.4rem);
+  font-size: clamp(2.2rem, 4.8vw, 4.1rem);
   line-height: .98;
 }
-.intro h1 em { color: var(--accent); font-style: normal; }
 .headline-line { display: block; overflow: clip; padding-bottom: .08em; }
 .headline-line > span { display: block; }
 .intro .headline-line:nth-child(2) { --line-order: 1; }
-.intro .headline-line:nth-child(3) { --line-order: 2; }
 .heading-accent { color: var(--accent); }
-.intro-support { margin-top: clamp(1.3rem, 2.5vw, 2rem); }
-.intro p { max-width: 42ch; color: var(--muted); text-wrap: pretty; }
-.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-top: 1.65rem; }
+.intro-support { margin-top: clamp(.85rem, 1.8vw, 1.5rem); }
+.intro-role { color: var(--muted); text-wrap: balance; }
+.intro-role strong { color: var(--text); font-weight: 500; }
+.intro-description { max-width: 42ch; margin-top: .65rem; color: var(--muted); text-wrap: pretty; }
+.intro-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem clamp(.75rem, 2vw, 1.2rem); margin-top: 1.4rem; }
 .hero-model {
   display: block;
   width: 100%;
@@ -234,6 +258,7 @@ h2 { font-size: clamp(1.85rem, 3.3vw, 3rem); }
 .text-link { color: var(--muted); }
 .button .icon, .text-link .icon { transition: transform var(--quick) var(--ease-out); }
 .button:hover .icon, .button:focus-visible .icon { transform: translateY(4px); }
+.intro-actions .button:is(:hover, :focus-visible) .icon,
 .button-secondary:hover .icon, .button-secondary:focus-visible .icon,
 .contact-submit:hover .icon, .contact-submit:focus-visible .icon,
 .text-link:hover .icon, .text-link:focus-visible .icon { transform: translateX(4px); }
@@ -561,7 +586,7 @@ h2 { font-size: clamp(1.85rem, 3.3vw, 3rem); }
   .nav-search kbd { display: none; }
   .intro { grid-template-columns: minmax(0, 1fr); padding-block: 3rem 4rem; }
   .hero-model { height: clamp(12rem, 58vw, 20rem); }
-  .intro p { max-width: 37ch; }
+  .intro-description { max-width: 37ch; }
   .project-list, .about, .case-section { grid-template-columns: minmax(0, 1fr); }
   .about { padding-bottom: 0; }
   .project-summary { max-width: 40ch; }
@@ -572,6 +597,7 @@ h2 { font-size: clamp(1.85rem, 3.3vw, 3rem); }
   html { scroll-behavior: smooth; }
   body::before { animation: gradient-in calc(var(--hero-reveal) + var(--hero-step)) var(--ease-out) both; }
   .hero-scroll .icon { animation: scroll-cue 2.4s ease-in-out 2; }
+  .internship-dot::before { animation: internship-glow 2.4s ease-in-out infinite; }
 
   .headline-line > span {
     animation: headline-in var(--hero-reveal) var(--ease-out) calc(var(--line-order, 0) * var(--hero-step)) both;
@@ -605,6 +631,10 @@ h2 { font-size: clamp(1.85rem, 3.3vw, 3rem); }
 @keyframes headline-in { from { transform: translateY(106%); opacity: .2; } to { transform: translateY(0); opacity: 1; } }
 @keyframes reveal-in { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @keyframes scroll-cue { 0%, 55%, 100% { transform: translateY(0); } 28% { transform: translateY(4px); } }
+@keyframes internship-glow {
+  0%, 100% { opacity: .16; transform: scale(.88); }
+  50% { opacity: .42; transform: scale(1.08); }
+}
 @keyframes scroll-reveal {
   from { transform: translateY(12px); opacity: .45; filter: blur(6px); }
   76% { filter: blur(0); }
