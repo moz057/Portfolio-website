@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#030507">
   <meta name="description" content="Explore Ramson’s projects and case studies for Last Shot, Noteloop, and CampusConnect.">
   <title>Projects | Ramson</title>
-  <link rel="stylesheet" href="../styles.css?v=about-page">
+  <link rel="stylesheet" href="../styles.css?v=page-reveals">
   <script src="../projects.js?v=last-shot" defer></script>
-  <script src="../portfolio.js?v=about-page" defer></script>
+  <script src="../portfolio.js?v=page-reveals" defer></script>
 </head>
 <body id="top" data-home="../index.html">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,46 +31,51 @@
   </header>
 
   <main class="frame projects-page" id="main" tabindex="-1" aria-labelledby="projects-title">
-    <header class="projects-page-intro">
-      <h1 id="projects-title"><span class="headline-line"><span>Projects<span class="heading-accent">.</span></span></span></h1>
-      <p class="page-enter">Explore my work on a multiplayer party game, a study app, and a campus events hub. Each case study explains how it works and the decisions behind it.</p>
-    </header>
-
-    <div id="project-list" class="project-showcase-list"></div>
-    <noscript>
-      <ul>
-        <li><a href="last-shot.html">Last Shot</a></li>
-        <li><a href="noteloop.html">Noteloop</a></li>
-        <li><a href="campusconnect.html">CampusConnect</a></li>
-      </ul>
-    </noscript>
+    <div id="project-list" class="project-showcase-list">
+      <div class="projects-opening">
+        <header class="projects-page-intro">
+          <h1 id="projects-title"><span class="headline-line"><span>Projects<span class="heading-accent">.</span></span></span></h1>
+          <p class="page-enter">Explore my work on a multiplayer party game, a study app, and a campus events hub. Each case study explains how it works and the decisions behind it.</p>
+        </header>
+        <div data-featured-project></div>
+        <noscript>
+          <ul>
+            <li><a href="last-shot.html">Last Shot</a></li>
+            <li><a href="noteloop.html">Noteloop</a></li>
+            <li><a href="campusconnect.html">CampusConnect</a></li>
+          </ul>
+        </noscript>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer" data-site-footer hidden></footer>
 
   <template id="project-template">
-    <article class="project-showcase">
-      <div class="project-showcase-details">
-        <div class="project-showcase-meta">
-          <time class="project-year" hidden></time>
-          <p class="project-meta" hidden></p>
+    <div class="project-showcase-entry">
+      <article class="project-showcase">
+        <div class="project-showcase-details">
+          <div class="project-showcase-meta">
+            <time class="project-year" hidden></time>
+            <p class="project-meta" hidden></p>
+          </div>
+          <h2></h2>
+          <p class="project-summary"></p>
+          <p class="project-overview" hidden></p>
+          <ul class="project-stack" aria-label="Technologies"></ul>
+          <div class="project-showcase-links">
+            <a class="text-link project-case-link" data-project-case-link>
+              Case study
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+          </div>
         </div>
-        <h2></h2>
-        <p class="project-summary"></p>
-        <p class="project-overview" hidden></p>
-        <ul class="project-stack" aria-label="Technologies"></ul>
-        <div class="project-showcase-links">
-          <a class="text-link project-case-link" data-project-case-link>
-            Case study
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-          </a>
+        <div class="project-preview" hidden>
+          <div class="project-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+          <figure class="project-media"></figure>
         </div>
-      </div>
-      <div class="project-preview" hidden>
-        <div class="project-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-        <figure class="project-media"></figure>
-      </div>
-    </article>
+      </article>
+    </div>
   </template>
 
   <dialog id="site-search" class="search-dialog" aria-labelledby="search-title">

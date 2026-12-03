@@ -104,7 +104,9 @@
     const template = document.querySelector("#project-template");
     if (!list || !template) return;
 
+    const featured = list.querySelector("[data-featured-project]");
     for (const [index, project] of projectEntries.entries()) {
+      const destination = index === 0 && featured ? featured : list;
       const card = template.content.cloneNode(true);
       const article = card.querySelector("article");
       const link = card.querySelector("[data-project-case-link]");
@@ -118,7 +120,7 @@
       title.textContent = project.title;
       summary.textContent = project.description;
       link.href = projectHref(project);
-      article.dataset.reveal = "";
+      article.dataset.reveal = featured && destination === list ? "on-entry" : "";
 
       const overview = card.querySelector(".project-overview");
       if (overview) {
@@ -174,7 +176,7 @@
         preview.hidden = false;
       }
 
-      list.append(card);
+      destination.append(card);
     }
   }
 
@@ -205,7 +207,9 @@
       for (const element of elements) {
         element.classList.remove("reveal-enter");
         outside.delete(element);
-        if (!reducedMotion.matches) observer.observe(element);
+        if (reducedMotion.matches) continue;
+        if (element.dataset.reveal === "on-entry") outside.add(element);
+        observer.observe(element);
       }
     }
 
