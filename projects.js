@@ -24,6 +24,7 @@ const projects = [
       height: 800,
     },
     links: [
+      { label: "Live demo", url: "https://last-shot.dcism.org/" },
       { label: "Source code", url: "https://github.com/moz057/LAST-SHOT" },
     ],
     sections: [
