@@ -262,7 +262,7 @@ h2 { font-size: clamp(1.85rem, 3.3vw, 3rem); }
 .text-link { color: var(--muted); }
 .button .icon, .text-link .icon { transition: transform var(--quick) var(--ease-out); }
 .button:hover .icon, .button:focus-visible .icon { transform: translateY(4px); }
-.intro-actions .button:is(:hover, :focus-visible) .icon,
+:is(.intro-actions, .home-contact) .button:is(:hover, :focus-visible) .icon,
 .button-secondary:hover .icon, .button-secondary:focus-visible .icon,
 .contact-submit:hover .icon, .contact-submit:focus-visible .icon,
 .text-link:hover .icon, .text-link:focus-visible .icon { transform: translateX(4px); }
@@ -384,6 +384,12 @@ h2 { font-size: clamp(1.85rem, 3.3vw, 3rem); }
 .about-copy p + p { margin-top: .85rem; }
 .about-more { margin-top: 1.2rem; color: var(--accent); }
 .about-more:hover { text-decoration: underline; }
+
+.home-contact {
+  padding-block: clamp(1.75rem, 4vw, 3rem) var(--section);
+  border-top: 1px solid var(--line);
+}
+.home-contact .button { margin-top: 1.25rem; }
 
 .about-page {
   display: grid;
