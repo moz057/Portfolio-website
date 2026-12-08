@@ -420,21 +420,45 @@
     if (!model) return;
 
     const startingOrbit = model.getAttribute("camera-orbit");
+    const [startingTheta, ...orbitHeightAndRadius] = startingOrbit.split(" ");
+    const restingAngle = Number.parseFloat(startingTheta);
+    const orbitHeight = orbitHeightAndRadius.join(" ");
+    const swingLimit = 42;
+    const restingPhase = Math.asin(restingAngle / swingLimit);
+    const fullCycle = 2 * Math.PI;
+    const swingPeriod = 14000;
     const heldPointers = new Set();
+    let idlePhase = restingPhase;
+    let idleFrame = 0;
+    let previousIdleTime = null;
     let entranceFrame = 0;
     let resetTimer = 0;
-    let resetFrame = 0;
     let interaction = 0;
     let returning = false;
 
-    function setRotation(enabled) {
-      if (!model.matches(":defined")) return;
-      model.autoRotate = enabled;
-      model.toggleAttribute("auto-rotate", enabled);
+    function setAngle(angle) {
+      model.cameraOrbit = `${angle}deg ${orbitHeight}`;
+      model.jumpCameraToGoal();
+    }
+
+    function stopRotation() {
+      cancelAnimationFrame(idleFrame);
+      idleFrame = 0;
+      previousIdleTime = null;
+    }
+
+    function swing(now) {
+      if (previousIdleTime !== null) idlePhase -= Math.min(now - previousIdleTime, 50) * fullCycle / swingPeriod;
+      previousIdleTime = now;
+      setAngle(swingLimit * Math.sin(idlePhase));
+      idleFrame = requestAnimationFrame(swing);
     }
 
     function syncRotation() {
-      setRotation(!reducedMotion.matches && !model.hasAttribute("data-entrance") && !heldPointers.size && !resetTimer && !returning);
+      const canRotate = model.modelIsVisible && !document.hidden && !reducedMotion.matches &&
+        !model.hasAttribute("data-entrance") && !heldPointers.size && !resetTimer && !returning;
+      if (!canRotate) stopRotation();
+      else if (!idleFrame) idleFrame = requestAnimationFrame(swing);
     }
 
     function finishEntrance() {
@@ -445,7 +469,7 @@
     }
 
     function startEntrance() {
-      if (model.dataset.entrance !== "waiting" || !model.loaded || !model.modelIsVisible || reducedMotion.matches) return;
+      if (model.dataset.entrance !== "waiting" || !model.loaded || !model.modelIsVisible || document.hidden || reducedMotion.matches) return;
 
       const style = getComputedStyle(model);
       const startingScale = Number.parseFloat(style.scale) || Number.parseFloat(style.getPropertyValue("--hero-model-start-scale"));
@@ -458,7 +482,7 @@
         startedAt ??= now;
         const progress = Math.min((now - startedAt) / duration, 1);
         if (progress === 1) {
-          model.resetTurntableRotation();
+          setAngle(restingAngle);
           finishEntrance();
           syncRotation();
           return;
@@ -466,7 +490,7 @@
 
         const remaining = 1 - progress;
         model.style.scale = 1 - (1 - startingScale) * remaining ** 3;
-        model.resetTurntableRotation(-2 * Math.PI * (1 - remaining ** 2.5));
+        setAngle(swingLimit * Math.sin(restingPhase - fullCycle * (1 - remaining ** 2)));
         entranceFrame = requestAnimationFrame(spin);
       }
       entranceFrame = requestAnimationFrame(spin);
@@ -476,10 +500,16 @@
       finishEntrance();
       interaction++;
       clearTimeout(resetTimer);
-      cancelAnimationFrame(resetFrame);
       resetTimer = 0;
       returning = false;
-      setRotation(false);
+      stopRotation();
+    }
+
+    function resumeAfterReset() {
+      resetTimer = 0;
+      returning = false;
+      idlePhase = restingPhase;
+      syncRotation();
     }
 
     function scheduleReset() {
@@ -497,27 +527,11 @@
           await model.updateComplete;
           if (request !== interaction) return;
           model.jumpCameraToGoal();
-          model.resetTurntableRotation();
-          returning = false;
-          syncRotation();
+          resumeAfterReset();
           return;
         }
 
-        const yaw = model.turntableRotation;
-        const offset = Math.atan2(Math.sin(yaw), Math.cos(yaw));
-        const start = performance.now();
-        function turnHome(now) {
-          const progress = Math.min((now - start) / 500, 1);
-          model.resetTurntableRotation(yaw - offset * (1 - (1 - progress) ** 3));
-          if (progress < 1) {
-            resetFrame = requestAnimationFrame(turnHome);
-          } else {
-            model.resetTurntableRotation();
-            returning = false;
-            syncRotation();
-          }
-        }
-        resetFrame = requestAnimationFrame(turnHome);
+        resetTimer = setTimeout(resumeAfterReset, 500);
       }, 2000);
     }
 
@@ -546,15 +560,19 @@
 
     function updateMotionPreference() {
       if (reducedMotion.matches) {
-        if (entranceFrame) model.resetTurntableRotation();
+        if (entranceFrame) setAngle(restingAngle);
         finishEntrance();
       }
       syncRotation();
     }
 
     model.addEventListener("load", modelReady);
-    model.addEventListener("model-visibility", startEntrance);
-    model.addEventListener("error", finishEntrance);
+    model.addEventListener("model-visibility", modelReady);
+    model.addEventListener("error", () => {
+      finishEntrance();
+      stopRotation();
+    });
+    document.addEventListener("visibilitychange", modelReady);
     customElements.whenDefined("model-viewer").then(async () => {
       await model.updateComplete;
       modelReady();
